@@ -1,0 +1,14 @@
+name = "ame4odd"
+version = "0.1.0"
+defaultTargets = ["AME4Odd"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "aaebd39f3db14cbead6c82b119498192055dbb44"
+
+[[lean_lib]]
+name = "AME4Odd"
