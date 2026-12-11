@@ -1,14 +1,25 @@
 name = "ame4odd"
 version = "0.1.0"
-defaultTargets = ["AME4Odd"]
+defaultTargets = ["AME4Odd", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
+# The files copied from Formal Conjectures keep its Apache 2.0 header, which is not in
+# Mathlib's header format.
+weak.linter.style.header = false
 
 [[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "aaebd39f3db14cbead6c82b119498192055dbb44"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22"
 
 [[lean_lib]]
 name = "AME4Odd"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

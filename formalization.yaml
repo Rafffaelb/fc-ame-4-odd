@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Absolutely maximally entangled states of four parties: AME(4, d) exists for every odd d"
+  description: >-
+    A machine-checked proof that an absolutely maximally entangled state of four parties with
+    local dimension d exists for every odd d. The statement and definitions are Formal
+    Conjectures' (Open Quantum Problem 35, ame_4_exists_of_odd), copied into Challenge.lean, so
+    this entry proves Formal Conjectures' own statement; one proof step inside the definition
+    combineFirst is changed so that Comparator can match it, and the definition is unchanged. The
+    witness is the uniform superposition over the code {(s, t, s + t, s + 2t) : s, t in Z/d},
+    equivalently the orthogonal Latin squares s + t and s + 2t, which is an MDS code when d is
+    odd. The proof is uniform in d.
+  authors:
+    - "Rafael Batista"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Rafael Batista"
+
+sources:
+  - title: "Absolutely Maximally Entangled states, combinatorial designs and multi-unitary matrices"
+    authors:
+      - "Dardo Goyeneche"
+      - "Daniel Alsina"
+      - "José I. Latorre"
+      - "Arnau Riera"
+      - "Karol Życzkowski"
+    id: "https://arxiv.org/abs/1506.08857"
+    type: "paper"
+    location: "Phys. Rev. A 92, 032316 (2015); the link between AME states of minimal support, orthogonal arrays and mutually orthogonal Latin squares"
+    relationship: "independently-proves"
+    note: >-
+      The construction of AME(4, d) states from a pair of orthogonal Latin squares is classical;
+      this formalization gives a new Lean proof of the odd-dimension case.
+    author_endorsement: "not-contacted"
+  - title: "Thirty-six entangled officers of Euler: Quantum solution to a classically impossible problem"
+    authors:
+      - "Suhail Ahmad Rather"
+      - "Adam Burchardt"
+      - "Wojciech Bruzda"
+      - "Grzegorz Rajchel-Mieldzioć"
+      - "Arul Lakshminarayan"
+      - "Karol Życzkowski"
+    id: "https://arxiv.org/abs/2104.05122"
+    type: "paper"
+    location: "Phys. Rev. Lett. 128, 080507 (2022); introduction (status of AME(4, d))"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/aaebd39f3db14cbead6c82b119498192055dbb44/FormalConjectures/OpenQuantumProblems/35.lean"
+    relationship: "builds-on"
+    note: >-
+      Supplies every definition the statement uses. Challenge.lean copies the definitions the
+      statement uses verbatim, with Formal Conjectures' names; AME4Odd/Defs.lean copies the file up
+      to its benchmark statements, with the category and AMS attributes removed and Mathlib
+      imported in place of Formal Conjectures' own library. In both, one proof step inside
+      combineFirst is `exact Nat.sub_lt_sub_right him i.2` instead of `omega` (see fidelity);
+      audit/Audit.lean keeps Formal Conjectures' original under another name and checks by rfl that
+      the two are equal. The statement ame_4_exists_of_odd is proposed for Formal Conjectures in
+      pull request #9944.
+  - id: "https://github.com/AllenGrahamHart/FormalConjectures-Bench/blob/8fb9479e9cbfde68d6990ed008b24c883cbd2750/formalizations/openquantum35_ame43/OpenQuantum35AME43Formalization.lean"
+    relationship: "independent"
+    note: >-
+      An earlier Lean proof of the single case AME(4, 3) with the same witness state, by an
+      explicit decoding table. This development was written independently and proves every odd d.
+
+classification:
+  arxiv:
+    - "quant-ph"
+  msc2020:
+    - "81P40"
+    - "05B15"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude desktop app (Cowork)"
+      tool_setup: "AI-assisted drafting of the Lean code in an interactive session; every version compiled by the author with Lake"
+      cost:
+        wall_time: "about two days of interactive sessions"
+        spend_usd: "subscription-based"
+        hardware: "university Linux server"
+      prompting_notes: "The author chose the problem and asked for a uniform proof for odd d after a first proof of AME(4, 3)."
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was drafted with Claude in an interactive session. The author compiled every
+    version, first for d = 3 and then for every odd d, against Formal Conjectures, and fixed the
+    errors together with the assistant until the build was clean.
+
+fidelity:
+  divergences: >-
+    None in the statement, which is Formal Conjectures' own, copied verbatim. One proof step in
+    the definition combineFirst differs: Formal Conjectures proves `i.1 - m < n - m` by `omega`,
+    which under Lean's module system leaves a private auxiliary lemma named after the module, so
+    the copies in Challenge and AME4Odd.Defs could never compare equal in Comparator; both use
+    `exact Nat.sub_lt_sub_right him i.2`. The proposition proved is the same, so the definition is
+    the same, and audit/Audit.lean checks it against Formal Conjectures' original by rfl.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Rafael Batista"
+  notes: >-
+    Built locally with Lake; audit/Audit.lean checks that the proof has exactly the statement's
+    type, derives AME(4, 3), and enforces with #guard_msgs that the proof uses only propext,
+    Classical.choice and Quot.sound. lake comparator runs in GitHub Actions (it needs Linux with
+    bubblewrap). An earlier version of the same proof, importing Formal Conjectures directly, was
+    built against Formal Conjectures at aaebd39f.
+
+status:
+  scope: >-
+    A full proof of one Formal Conjectures statement: for every odd d an AME(4, d) state exists.
+    Even d is not covered. Apart from the placeholder in Challenge.lean there is no sorry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+alignment:
+  namespace: "OpenQuantumProblem35"
+  statements:
+    - source: "Formal Conjectures, OpenQuantumProblem35.ame_4_exists_of_odd (proposed in PR #9944)"
+      lean: "OpenQuantumProblem35.ame_4_exists_of_odd"
+      module: "AME4Odd.FormalTarget"
+      status: "proved"
+      note: "Formal Conjectures' own name, checked by Comparator."
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4, Mathlib and Formal Conjectures, and to Zayn Blore, whose public
+  Palomar submissions for Open Quantum Problem 35 showed how to port its definitions to a
+  Challenge file.

@@ -3,17 +3,21 @@ Copyright (c) 2026 Rafael Batista. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rafael Batista
 -/
-import FormalConjectures.OpenQuantumProblems.«35»
+module
+
+public import AME4Odd.Defs
 
 /-!
 # An MDS criterion for maximally mixed two-party reductions on four parties
 
-Uses the definitions of Open Quantum Problem 35 in Formal Conjectures. `IsMDS S` says that, on
-four parties, any two distinct positions determine a member of `S` and every pair of values at
+Uses the definitions of Open Quantum Problem 35 of Formal Conjectures, copied in `AME4Odd.Defs`.
+`IsMDS S` says that, on four parties, any two distinct positions determine a member of `S` and every pair of values at
 those positions occurs. `hasMM_of_isMDS` shows that a uniform superposition over such a set has
 maximally mixed reduction on the first two parties; `IsMDS.perm` shows the property survives any
 permutation of the parties, so all 24 permutations in `IsAME` are handled at once.
 -/
+
+@[expose] public section
 
 namespace AME4Odd
 

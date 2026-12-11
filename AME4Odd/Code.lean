@@ -3,7 +3,9 @@ Copyright (c) 2026 Rafael Batista. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rafael Batista
 -/
-import AME4Odd.Basic
+module
+
+public import AME4Odd.Basic
 
 /-!
 # The code `(s, t, s + t, s + 2t)` over `ℤ/d`
@@ -13,6 +15,8 @@ squares `L₁(s,t) = s + t` and `L₂(s,t) = s + 2t` are orthogonal. The only pl
 used is `dbl_inj` (cancelling a factor `2`), needed for the position pair `(0, 3)`.
 The witness `ame4 d` is the uniform superposition over the `d²` codewords.
 -/
+
+@[expose] public section
 
 namespace AME4Odd
 

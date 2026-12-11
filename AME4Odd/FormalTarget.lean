@@ -3,29 +3,46 @@ Copyright (c) 2026 Rafael Batista. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rafael Batista
 -/
-import AME4Odd.Code
+module
+
+public import AME4Odd.Code
 
 /-!
-# The Formal Conjectures target
+# The headline: AME(4, d) exists for every odd d
 
-States and proves, against the pinned Formal Conjectures definitions of Open Quantum Problem 35,
-that an AME(4,d) state exists for every odd local dimension `d`. The existing benchmark statement
-`OpenQuantumProblem35.ame_4_3_exists` is the case `d = 3`.
+The witness `AME4Odd.ame4 d` is the uniform superposition over the code
+`{(s, t, s + t, s + 2t) : s, t ∈ ℤ/d}`, which is MDS for odd `d` (`AME4Odd.isCode_mds`), so every
+two-party reduction is maximally mixed (`AME4Odd.hasMM_of_isMDS`, `AME4Odd.IsMDS.perm`).
+
+The statement is Formal Conjectures' own `OpenQuantumProblem35.ame_4_exists_of_odd`, proved here
+under that name, which is the name `Challenge.lean` and Palomar's Comparator check.
 -/
+
+@[expose] public section
 
 namespace AME4Odd
 
 open OpenQuantumProblem35
 
-/-- An $\mathrm{AME}(4,d)$ state exists for every odd local dimension $d$. -/
+/-- **AME(4, d) exists for every odd `d`.** -/
 theorem ame_4_exists_of_odd {d : ℕ} (hodd : Odd d) : ExistsAME 4 d := by
   have : NeZero d := ⟨by obtain ⟨k, hk⟩ := hodd; omega⟩
   exact ⟨ame4 d, ame4_isAME hodd⟩
 
-/-- The existing benchmark case `ame_4_3_exists`. -/
+/-- The benchmark case AME(4, 3). -/
 theorem ame_4_3_exists : ExistsAME 4 3 := ame_4_exists_of_odd ⟨1, rfl⟩
 
-/-- A further concrete case. -/
+/-- A further concrete case, AME(4, 5). -/
 theorem ame_4_5_exists : ExistsAME 4 5 := ame_4_exists_of_odd ⟨2, rfl⟩
 
 end AME4Odd
+
+/- ## Formal Conjectures' name -/
+
+namespace OpenQuantumProblem35
+
+/-- Formal Conjectures' `ame_4_exists_of_odd`: an AME(4, d) state exists for every odd `d`. -/
+theorem ame_4_exists_of_odd {d : ℕ} (hodd : Odd d) : ExistsAME 4 d :=
+  AME4Odd.ame_4_exists_of_odd hodd
+
+end OpenQuantumProblem35
